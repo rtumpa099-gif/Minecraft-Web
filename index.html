@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <title>Hello, World!</title>
+</head>
+<body>
+  <script>
+  // 1. Connect to the public relay
+const apiKey = "YOUR_FREE_API_KEY"; 
+const socket = new WebSocket(`wss://socketsbay.com/wss/v2/1/${apiKey}/`);
+
+socket.onopen = () => {
+    console.log("Webpage connected to Relay!");
+    // When connected, we tell the relay we are ready.
+};
+
+socket.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+    console.log("Data from Minecraft:", msg);
+    // You can add logic here to show the chat on your website!
+};
+
+// Function to send a command to Minecraft through the relay
+function sendCommand(cmd) {
+    const packet = {
+        "header": { "version": 1, "requestId": "1", "messagePurpose": "commandRequest", "messageType": "commandRequest" },
+        "body": { "commandLine": cmd, "version": 1 }
+    };
+    socket.send(JSON.stringify(packet));
+}
+  </script>
+</body>
+</html>
